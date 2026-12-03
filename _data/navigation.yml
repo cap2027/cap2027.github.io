@@ -1,0 +1,23 @@
+# Main menu. Entries with "children" become drop-down menus.
+- title: Home
+  url: /
+- title: Call for Papers
+  url: /call-for-papers/
+- title: Program
+  url: /program/
+- title: Attending
+  children:
+    - title: Registration
+      url: /registration/
+    - title: Practical Information
+      url: /practical-information/
+- title: Sponsors
+  url: /sponsors/
+- title: Committees
+  children:
+    - title: Organizing Committee
+      url: /committees/organizing/
+    - title: Scientific Committee
+      url: /committees/scientific/
+    - title: Volunteers
+      url: /committees/volunteers/

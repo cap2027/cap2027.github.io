@@ -1,0 +1,46 @@
+---
+layout: default
+title: Home
+---
+<h2>Welcome to {{ site.conf.short_name }}</h2>
+<p>
+  The <a href="http://ssfam.org/">SSFAM</a> (Société Savante Française d'Apprentissage Machine) is organizing
+  <strong>CAp {{ site.conf.year }}</strong> (Conférence sur l'Apprentissage automatique), which will take place on
+  <strong>{% include tbd.html value=site.conf.dates %}</strong> in <strong>{{ site.conf.city }}</strong>
+  (venue: {% include tbd.html value=site.conf.venue %}).
+</p>
+<p>
+  CAp is France's annual gathering of researchers in machine learning and related fields. Its primary goal is to
+  showcase recently accepted or ongoing research of international quality, giving researchers (in particular PhD
+  students and postdocs) the opportunity to present their work and expand their professional network in a positive
+  and welcoming environment.
+</p>
+
+<h2>News</h2>
+<ul>
+  <li><strong>The {{ site.conf.short_name }} website is online!</strong> The <a href="{{ '/call-for-papers/' | relative_url }}">call for papers</a> and the important dates will be announced soon.</li>
+</ul>
+
+<h2>Keynote Speakers</h2>
+<div class="speakers">
+  {% for s in site.data.speakers %}
+  <div class="speaker">
+    {% if s.url != "" %}<a href="{{ s.url }}">{% endif %}
+    <div class="photo">
+      {% if s.photo != "" %}
+        <img src="{{ s.photo | relative_url }}" alt="{{ s.name }}">
+      {% else %}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5v3h18v-3c0-2.8-4.6-5-9-5z"/></svg>
+      {% endif %}
+    </div>
+    {% if s.url != "" %}</a>{% endif %}
+    {% if s.name != "" %}
+      <div class="name">{{ s.name }}</div>
+      <div class="affil">{{ s.affiliation }}</div>
+    {% else %}
+      <div class="name">To be announced</div>
+      <div class="affil">&nbsp;</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>

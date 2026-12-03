@@ -1,0 +1,32 @@
+# Site configuration for CAp 2027 (GitHub Pages / Jekyll)
+title: "CAp 2027"
+description: "CAp 2027 – Conférence sur l'Apprentissage automatique, Paris"
+url: "https://cap2027.github.io"
+baseurl: ""
+lang: en
+
+# ---------------------------------------------------------------
+# Conference facts, used across all pages.
+# Replace "TBA" values as soon as they are known: every page updates.
+# ---------------------------------------------------------------
+conf:
+  short_name: "CAp 2027"
+  full_name: "Conférence sur l'Apprentissage automatique"
+  year: 2027
+  dates: "TBA"
+  city: "Paris"
+  venue: "TBA"
+  contact_email: ""            # e.g. cap2027@...  (left empty = shown as TBA)
+  submission_url: ""           # e.g. https://openreview.net/group?id=CAp/2027/Conference
+  registration_url: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

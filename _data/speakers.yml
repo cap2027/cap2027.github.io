@@ -1,0 +1,18 @@
+# Keynote speakers. Fill in name / affiliation / photo (path in assets/img/speakers/) / url.
+# Entries with an empty name are displayed as "To be announced".
+- name: ""
+  affiliation: ""
+  photo: ""
+  url: ""
+- name: ""
+  affiliation: ""
+  photo: ""
+  url: ""
+- name: ""
+  affiliation: ""
+  photo: ""
+  url: ""
+- name: ""
+  affiliation: ""
+  photo: ""
+  url: ""

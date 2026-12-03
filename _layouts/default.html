@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} – {% endif %}{{ site.conf.short_name }} · {{ site.conf.full_name }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a href="{{ '/' | relative_url }}" class="banner-link">
+      <img src="{{ '/assets/img/banner.jpg' | relative_url }}" alt="{{ site.conf.short_name }} – {{ site.conf.full_name }}" class="banner">
+    </a>
+  </header>
+
+  <nav class="mainmenu" aria-label="Main menu">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu-list">☰ Menu</button>
+    <ul id="menu-list">
+      {% for item in site.data.navigation %}
+        {% if item.children %}
+          {% assign active = false %}
+          {% for child in item.children %}{% if page.url == child.url %}{% assign active = true %}{% endif %}{% endfor %}
+          <li class="has-sub{% if active %} active{% endif %}">
+            <button class="sub-toggle" aria-expanded="false">{{ item.title }} <span class="arrow">▼</span></button>
+            <ul>
+              {% for child in item.children %}
+                <li{% if page.url == child.url %} class="active"{% endif %}><a href="{{ child.url | relative_url }}">{{ child.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% else %}
+          <li{% if page.url == item.url %} class="active"{% endif %}><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main class="content">
+    {% if page.breadcrumb %}<p class="breadcrumb">{{ page.breadcrumb }}</p>{% endif %}
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <img src="{{ '/assets/img/logo.jpg' | relative_url }}" alt="CAp logo" class="footer-logo">
+      <div>
+        <strong>{{ site.conf.short_name }}</strong> · {{ site.conf.full_name }}<br>
+        {{ site.conf.city }} · {% include tbd.html value=site.conf.dates %}
+      </div>
+    </div>
+    <div class="footer-right">
+      Organized under the auspices of the <a href="http://ssfam.org/">SSFAM</a><br>
+      Contact: {% if site.conf.contact_email != "" %}<a href="mailto:{{ site.conf.contact_email }}">{{ site.conf.contact_email }}</a>{% else %}<span class="tbd">TBA</span>{% endif %}
+    </div>
+  </footer>
+
+</div>
+<script src="{{ '/assets/js/menu.js' | relative_url }}"></script>
+</body>
+</html>
