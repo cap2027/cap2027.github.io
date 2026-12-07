@@ -1,9 +1,9 @@
 # Keynote speakers. Fill in name / affiliation / photo (path in assets/img/speakers/) / url.
 # Entries with an empty name are displayed as "To be announced".
-- name: ""
-  affiliation: ""
-  photo: ""
-  url: ""
+- name: "Claire Vernade"
+  affiliation: "University of Technology Nuremberg (UTN)"
+  photo: "/assets/img/speakers/claire-vernade.jpg"
+  url: "https://www.utn.de/person/prof-claire-vernade/"
 - name: ""
   affiliation: ""
   photo: ""
