@@ -6,6 +6,8 @@
   --red: #d8362c;           /* banner gradient, red step */
   --orange: #f2803f;        /* banner gradient, orange step */
   --yellow: #ffcf2b;        /* banner base */
+  --yellow-dark: #f5b800;   /* menu hover / active */
+  --navy: #1b2a4a;          /* menu text */
   --bg: #f6f1ea;
   --card: #ffffff;
   --text: #2a2224;
@@ -44,14 +46,14 @@ a:hover { text-decoration: underline; color: var(--crimson); }
 .banner { width: 100%; height: auto; display: block; }
 
 /* ---------- Horizontal menu ---------- */
-.mainmenu { background: var(--crimson); position: relative; z-index: 10; }
+.mainmenu { background: var(--yellow); position: relative; z-index: 10; }
 .mainmenu > ul { list-style: none; margin: 0; padding: 0 8px; display: flex; flex-wrap: wrap; }
 .mainmenu li { position: relative; }
 .mainmenu a,
 .mainmenu .sub-toggle {
   display: block;
   padding: 12px 18px;
-  color: #fff;
+  color: var(--navy);
   font: 700 15px/1.2 'Nunito', sans-serif;
   background: none;
   border: 0;
@@ -62,7 +64,7 @@ a:hover { text-decoration: underline; color: var(--crimson); }
 .mainmenu > ul > li:hover > a,
 .mainmenu > ul > li:hover > .sub-toggle,
 .mainmenu > ul > li.active > a,
-.mainmenu > ul > li.active > .sub-toggle { background: var(--red); box-shadow: inset 0 -3px 0 var(--yellow); }
+.mainmenu > ul > li.active > .sub-toggle { background: var(--yellow-dark); box-shadow: inset 0 -3px 0 var(--navy); }
 .mainmenu .arrow { font-size: 10px; margin-left: 4px; }
 
 .mainmenu li ul {
@@ -73,10 +75,10 @@ a:hover { text-decoration: underline; color: var(--crimson); }
   list-style: none;
   margin: 0; padding: 4px 0;
   background: #fff;
-  border-top: 3px solid var(--yellow);
+  border-top: 3px solid var(--navy);
   box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
 }
-.mainmenu li ul a { color: var(--crimson); font-weight: 600; padding: 9px 18px; }
+.mainmenu li ul a { color: var(--navy); font-weight: 600; padding: 9px 18px; }
 .mainmenu li ul a:hover, .mainmenu li ul li.active a { background: var(--tint); text-decoration: none; }
 .mainmenu li.has-sub:hover > ul,
 .mainmenu li.has-sub.open > ul { display: block; }
@@ -186,8 +188,9 @@ a:hover { text-decoration: underline; color: var(--crimson); }
   font-size: 14px; color: var(--muted);
 }
 .footer-left { display: flex; align-items: center; gap: 14px; }
-.footer-logo { width: 54px; height: 54px; border-radius: 8px; }
+.footer-logo { height: 54px; width: auto; object-fit: contain; }
 .footer-right { text-align: right; }
+.footer-credit { font-size: 12px; font-style: italic; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
@@ -198,15 +201,15 @@ a:hover { text-decoration: underline; color: var(--crimson); }
   .menu-toggle {
     display: block; width: 100%;
     padding: 12px 18px; text-align: left;
-    color: #fff; background: var(--crimson); border: 0;
+    color: var(--navy); background: var(--yellow); border: 0;
     font: 700 16px 'Nunito', sans-serif; cursor: pointer;
   }
   .mainmenu > ul { display: none; flex-direction: column; padding: 0; }
   .mainmenu.open > ul { display: flex; }
   .mainmenu .sub-toggle { width: 100%; text-align: left; }
-  .mainmenu li ul { position: static; box-shadow: none; border-top: 0; background: var(--crimson-dark); }
-  .mainmenu li ul a { color: #fff; padding-left: 34px; }
-  .mainmenu li ul a:hover, .mainmenu li ul li.active a { background: var(--red); }
+  .mainmenu li ul { position: static; box-shadow: none; border-top: 0; background: var(--tint); }
+  .mainmenu li ul a { color: var(--navy); padding-left: 34px; }
+  .mainmenu li ul a:hover, .mainmenu li ul li.active a { background: var(--yellow-dark); }
   .mainmenu li.has-sub:hover > ul { display: none; }
   .mainmenu li.has-sub.open > ul { display: block; }
 }
